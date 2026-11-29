@@ -32,3 +32,29 @@ AVD-KSV-0030    LOW     Runtime/Default Seccomp profile not set
 AVD-KSV-0001    MEDIUM  Can elevate its own privileges
 
 ```
+
+
+To monitor CPU and memory usage on Minikube, enable the built-in metrics-server add-on so kubectl top works, check node and pod usage across namespaces (including demo-dev, demo-prod, trivy-system, and cert-manager), and check the Docker container stats for the Minikube node itself from WSL.
+
+
+```bash 
+
+minikube addons enable metrics-server
+kubectl get pods -n kube-system -l k8s-app=metrics-server
+```
+
+After about 30–60 seconds for metrics scraping to start, inspect node and pod CPU/memory consumption:
+
+```bash 
+kubectl top nodes
+kubectl top pods -A --sort-by=memory | head -n 20
+kubectl top pods -n demo-dev -n demo-prod -n trivy-system -n cert-manager
+```
+
+Check Docker Container Resource Usage for Minikube (WSL)
+Because your Minikube cluster runs as a Docker container, docker stats shows how much CPU, memory, and PIDs the Minikube container is using against its Docker limit:
+
+```bash
+docker stats --no-stream $(minikube status --format='{{.Name}}')
+
+```
