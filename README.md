@@ -6,6 +6,11 @@ Inspect the ConfigAuditReport for your demo-nginx ReplicaSet in demo-dev (or dem
 
 
 ```bash
+kubectl get vulnerabilityreports,configauditreports -n demo-dev
+kubectl get vulnerabilityreports,configauditreports -n demo-prod
+```
+
+```bash
 
 ovidiu@LAPTOP-E76C1RER:~/demo-flux$ kubectl get configauditreport -n demo-dev -o jsonpath='{range .items[0].report.checks[?(@.success==false)]}{.checkID}{"\t"}{.severity}{"\t"}{.title}{"\n"}{end}'
 AVD-KSV-0003    LOW     Default capabilities: some containers do not drop all
