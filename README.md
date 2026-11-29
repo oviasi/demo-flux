@@ -5,6 +5,7 @@ demo to test flux
 Inspect the ConfigAuditReport for your demo-nginx ReplicaSet in demo-dev (or demo-prod) to see which specific KSV... rules failed (success is false):
 
 
+```bash
 
 ovidiu@LAPTOP-E76C1RER:~/demo-flux$ kubectl get configauditreport -n demo-dev -o jsonpath='{range .items[0].report.checks[?(@.success==false)]}{.checkID}{"\t"}{.severity}{"\t"}{.title}{"\n"}{end}'
 AVD-KSV-0003    LOW     Default capabilities: some containers do not drop all
@@ -24,3 +25,5 @@ AVD-KSV-0021    LOW     Runs with GID <= 10000
 AVD-KSV-0014    HIGH    Root file system is not read-only
 AVD-KSV-0030    LOW     Runtime/Default Seccomp profile not set
 AVD-KSV-0001    MEDIUM  Can elevate its own privileges
+
+```
