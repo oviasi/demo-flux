@@ -4,7 +4,7 @@ metadata:
   name: demo-nginx
   namespace: default
 spec:
-        replicas: 3
+  replicas: 3
   selector:
     matchLabels:
       app: demo-nginx
