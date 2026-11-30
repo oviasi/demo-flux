@@ -79,3 +79,17 @@ kubectl get pvc -A
 kubectl get networkpolicy -A
 
 ```
+
+
+## Flux troubleshooting commands
+
+```bash
+
+flux check
+flux get all -A
+flux get sources git -A
+flux get kustomizations -A
+flux get helmreleases -A
+flux logs --level=error --all-namespaces
+
+```
