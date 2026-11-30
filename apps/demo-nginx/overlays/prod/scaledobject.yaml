@@ -1,0 +1,19 @@
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: demo-nginx-prod-scaler
+  namespace: demo-prod
+spec:
+  scaleTargetRef:
+    name: demo-nginx-prod
+  pollingInterval: 15
+  cooldownPeriod: 60
+  minReplicaCount: 1
+  maxReplicaCount: 4
+  triggers:
+    - type: cron
+      metadata:
+        timezone: America/Toronto
+        start: "0 0 * * *"
+        end: "23 59 * * *"
+        desiredReplicas: "3"
