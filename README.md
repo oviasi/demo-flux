@@ -58,3 +58,24 @@ Because your Minikube cluster runs as a Docker container, docker stats shows how
 docker stats --no-stream $(minikube status --format='{{.Name}}')
 
 ```
+
+## Kubernetes troubleshooting commands
+
+```bash
+
+kubectl get nodes -o wide
+kubectl get pods -A -o wide
+kubectl get events -A --sort-by=.lastTimestamp
+
+kubectl describe node <node>
+kubectl describe pod <pod> -n <namespace>
+
+kubectl logs <pod> -n <namespace> --previous
+
+kubectl top nodes
+kubectl top pods -A
+
+kubectl get pvc -A
+kubectl get networkpolicy -A
+
+```
