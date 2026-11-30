@@ -81,33 +81,44 @@ kubectl get networkpolicy -A
 ```
 
 ### Cluster health
+```bash
 kubectl get nodes -o wide
 kubectl top nodes
-
+```
 ### Workload health
+```bash
 kubectl get pods -A -o wide
 kubectl get deployments -A
 kubectl get events -A --sort-by=.lastTimestamp
-
+```
 ### Investigate a failing pod
-kubectl describe pod <pod> -n <namespace>
+```bash
 
+kubectl describe pod <pod> -n <namespace>
+```
 ### Current and previous container logs
+```bash
 kubectl logs <pod> -n <namespace>
 kubectl logs <pod> -n <namespace> --previous
+```
 
 ### Resource utilization
+```bash
 kubectl top pods -A
-
+```
 ### Networking
+
+```bash
 kubectl get svc -A
 kubectl get endpointslices -A
 kubectl get networkpolicy -A
+```
 
 ### Storage
+```bash
 kubectl get pvc -A
 kubectl get pv
-
+```
 
 ## Flux troubleshooting commands
 
