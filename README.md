@@ -132,3 +132,41 @@ flux get helmreleases -A
 flux logs --level=error --all-namespaces
 
 ```
+
+# Vulnerability
+  
+``` bash 
+ovidiu@LAPTOP-E76C1RER:~/demo-flux$ kubectl get vulnerabilityreports -A
+NAMESPACE   NAME                                          REPOSITORY      TAG           SCANNER   AGE
+demo-dev    replicaset-demo-nginx-dev-85f947fd97-nginx    library/nginx   1.25-alpine   Trivy     44h
+demo-dev    replicaset-dev-web-app-6f6696cbcc-nginx       library/nginx   1.25-alpine   Trivy     44h
+demo-prod   replicaset-demo-nginx-prod-85f947fd97-nginx   library/nginx   1.25-alpine   Trivy     44h
+demo-prod   replicaset-prod-web-app-58c5f9f57c-nginx      library/nginx   1.25-alpine   Trivy     44h
+
+```
+
+```bash
+ovidiu@LAPTOP-E76C1RER:~/demo-flux$ kubectl get vulnerabilityreport replicaset-prod-web-app-58c5f9f57c-nginx -n demo-prod -o yaml | grep -A 8 "vulnerabilityID:"
+    vulnerabilityID: CVE-2023-42363
+  - fixedVersion: 1.36.1-r19
+    installedVersion: 1.36.1-r15
+    lastModifiedDate: "2026-06-17T06:23:46Z"
+    links: []
+    packagePURL: pkg:apk/alpine/busybox@1.36.1-r15?arch=x86_64&distro=3.19.1
+    primaryLink: https://avd.aquasec.com/nvd/cve-2023-42364
+    publishedDate: "2023-11-27T23:15:07Z"
+    resource: busybox
+--
+    vulnerabilityID: CVE-2023-42364
+  - fixedVersion: 1.36.1-r19
+    installedVersion: 1.36.1-r15
+    lastModifiedDate: "2026-06-17T06:23:46Z"
+    links: []
+    packagePURL: pkg:apk/alpine/busybox@1.36.1-r15?arch=x86_64&distro=3.19.1
+    primaryLink: https://avd.aquasec.com/nvd/cve-2023-42365
+    publishedDate: "2023-11-27T23:15:07Z"
+    resource: busybox
+--
+......
+
+```
