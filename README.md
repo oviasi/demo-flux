@@ -134,7 +134,10 @@ flux logs --level=error --all-namespaces
 ```
 
 # Vulnerability
-  
+ 
+
+
+ 
 ``` bash 
 ovidiu@LAPTOP-E76C1RER:~/demo-flux$ kubectl get vulnerabilityreports -A
 NAMESPACE   NAME                                          REPOSITORY      TAG           SCANNER   AGE
@@ -168,5 +171,49 @@ ovidiu@LAPTOP-E76C1RER:~/demo-flux$ kubectl get vulnerabilityreport replicaset-p
     resource: busybox
 --
 ......
+
+```
+
+``` bash
+kyverno
+
+kubectl get clusterpolicyreport
+
+ovidiu@LAPTOP-E76C1RER:~/demo-flux$ kubectl get policyreport -n demo-prod -o yaml | grep -E "result:|message:|name:" -B 1 -A 2
+      app.kubernetes.io/managed-by: kyverno
+    name: 00723660-2c5a-42b7-9a6f-1d70e397d048
+    namespace: demo-prod
+    ownerReferences:
+--
+      kind: Pod
+      name: demo-nginx-prod-85f947fd97-gdvwr
+      uid: 00723660-2c5a-42b7-9a6f-1d70e397d048
+    resourceVersion: "319350"
+--
+  results:
+  - message: 'validation error: Privileged containers are not allowed. rule disallow-privileged
+      failed at path /spec/containers/0/securityContext/'
+    policy: baseline-pod-security
+    result: fail
+    rule: disallow-privileged
+    scored: true
+--
+      seconds: 1796162620
+  - message: 'validation error: CPU and memory limits are required on all containers.
+      rule require-resource-limits failed at path /spec/containers/0/resources/limits/'
+    policy: baseline-pod-security
+    result: fail
+    rule: require-resource-limits
+    scored: true
+--
+```
+
+Trivy finds problems (vulnerabilities, misconfigs, secrets), and Kyverno decides what is allowed into the cluster. You connect them at three points.
+
+``` bash
+Build/CI ──► Trivy scan (gate) ──► push to ACR ──► cosign sign/attest
+                                                        │
+Cluster:  Kyverno admission ──► verify signature/attestation, enforce policies
+          Trivy Operator   ──► continuous in-cluster scanning (reports)
 
 ```
