@@ -30,4 +30,4 @@ patches:
                   - name: PODINFO_UI_MESSAGE
                     value: "Development Environment"
                   - name: PODINFO_UI_COLOR
-                    value: "#326CE5"
+                    value: "#326CB5"
