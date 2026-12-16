@@ -221,7 +221,7 @@ Cluster:  Kyverno admission ──► verify signature/attestation, enforce poli
 Recommended implementation roadmap
 Application access POC
 0/10
-
+```bash
 [ ] Enable and validate Ingress controller
 [ ] Create Podinfo DEV Ingress
 [ ] Create Podinfo PROD Ingress
@@ -232,3 +232,5 @@ Application access POC
 [ ] Integrate cert-manager for HTTPS
 [ ] Install Prometheus and Grafana
 [ ] Configure KEDA autoscaling demonstration
+
+```
