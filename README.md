@@ -217,3 +217,18 @@ Cluster:  Kyverno admission ──► verify signature/attestation, enforce poli
           Trivy Operator   ──► continuous in-cluster scanning (reports)
 
 ```
+
+Recommended implementation roadmap
+Application access POC
+0/10
+
+[ ] Enable and validate Ingress controller
+[ ] Create Podinfo DEV Ingress
+[ ] Create Podinfo PROD Ingress
+[ ] Deploy Ingress resources through Flux
+[ ] Configure Windows hosts file
+[ ] Access Podinfo from Windows browser
+[ ] Configure Nginx Ingress
+[ ] Integrate cert-manager for HTTPS
+[ ] Install Prometheus and Grafana
+[ ] Configure KEDA autoscaling demonstration
