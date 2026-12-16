@@ -6,6 +6,7 @@ nameSuffix: -dev
 
 resources:
   - ../../base
+  - ingress.yaml
 
 replicas:
   - name: podinfo

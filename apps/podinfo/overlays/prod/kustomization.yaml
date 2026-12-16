@@ -6,7 +6,7 @@ nameSuffix: -prod
 
 resources:
   - ../../base
-
+  - ingress.yaml
 replicas:
   - name: podinfo
     count: 3
