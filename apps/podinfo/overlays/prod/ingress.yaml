@@ -2,8 +2,18 @@ apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: podinfo
+  annotations:
+    cert-manager.io/cluster-issuer: demo-ca-issuer
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+
 spec:
   ingressClassName: nginx
+
+  tls:
+    - hosts:
+        - podinfo-prod.demo.test
+      secretName: podinfo-prod-tls
+
   rules:
     - host: podinfo-prod.demo.test
       http:
