@@ -234,3 +234,24 @@ Application access POC
 [ ] Configure KEDA autoscaling demonstration
 
 ```
+
+``` bash
+
+Enterprise security best practices
+
+Requirement	                Recommended implementation
+Git repository security	        Private repositories
+Production approvals	        Protected branches and CODEOWNERS
+Flux authentication	        Separate read-only deploy keys
+Secrets management	        SOPS or External Secrets Operator
+Cluster access	                RBAC and workload identity
+Admission control	        Kyverno
+Vulnerability scanning	        Trivy
+Credential scanning	        Gitleaks
+Certificate management	        cert-manager
+Monitoring	                Prometheus and Grafana
+Disaster recovery	        Velero and GitOps
+Infrastructure provisioning	Terraform
+
+```
+

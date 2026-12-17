@@ -1,0 +1,15 @@
+# Private keys
+*.key
+*.p12
+*.pfx
+*.jks
+
+# Credentials
+.env
+.env.*
+!.env.example
+kubeconfig
+kubeconfig.yaml
+
+# Local Kubernetes secret exports
+*-secret-export.yaml
