@@ -255,3 +255,33 @@ Infrastructure provisioning	Terraform
 
 ```
 
+``` bash 
+
+Platform implementation roadmap
+
+### Phase 1 — Observability
+[ ] Prometheus
+[ ] Grafana
+[ ] Alertmanager
+[ ] Flux metrics
+[ ] Podinfo ServiceMonitor
+
+### Phase 2 — Security and governance
+[ ] Gitleaks
+[ ] SOPS + Age
+[ ] ResourceQuota / LimitRange
+[ ] NetworkPolicies
+
+### Phase 3 — Platform reliability
+[ ] Velero
+[ ] External MinIO
+[ ] Backup and restore testing
+[ ] Traefik through Flux
+
+### Phase 4 — Advanced operations
+[ ] Loki + Alloy
+[ ] Flagger canary deployments
+[ ] OpenTelemetry
+[ ] Multi-cluster Flux
+
+```
