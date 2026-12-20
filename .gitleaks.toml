@@ -1,0 +1,4 @@
+title = "Demo Flux Kubernetes Security"
+
+[extend]
+useDefault = true

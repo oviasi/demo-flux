@@ -13,3 +13,12 @@ kubeconfig.yaml
 
 # Local Kubernetes secret exports
 *-secret-export.yaml
+
+
+# Gitleaks local reports
+gitleaks-report.json
+gitleaks-report.sarif
+gitleaks-report.csv
+
+# Downloaded CLI archives
+kyverno-cli_*.tar.gz

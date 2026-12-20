@@ -301,7 +301,17 @@ Unlike .gitignore, which excludes specified files from Git tracking, Gitleaks ex
 
 
 ``` bash
+
+ovidiu@LAPTOP-E76C1RER:~/demo-flux$ docker pull ghcr.io/gitleaks/gitleaks:latest
+latest: Pulling from gitleaks/gitleaks
+d49a2dee86fb: Pull complete
+d92b655ae8e2: Pull complete
+61fdfd7c0175: Pull complete
+a43ab0c74cc4: Pull complete
+Digest: sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+Status: Downloaded newer image for ghcr.io/gitleaks/gitleaks:latest
 ghcr.io/gitleaks/gitleaks:latest
+
 ovidiu@LAPTOP-E76C1RER:~/demo-flux$ docker run --rm ghcr.io/gitleaks/gitleaks:latest version
 v8.30.1
 ovidiu@LAPTOP-E76C1RER:~/demo-flux$ cd ~/demo-flux
