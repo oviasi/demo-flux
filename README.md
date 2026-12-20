@@ -336,3 +336,42 @@ ovidiu@LAPTOP-E76C1RER:~/demo-flux$ docker run --rm \
 ovidiu@LAPTOP-E76C1RER:~/demo-flux$
 
 ```
+``` bash
+ovidiu@LAPTOP-E76C1RER:~/demo-flux$ openssl genpkey -algorithm RSA \
+>   -pkeyopt rsa_keygen_bits:2048 \
+>   -out gitleaks-test.txt
+.............+++++
+.....................................................................................................................................................................+++++
+ovidiu@LAPTOP-E76C1RER:~/demo-flux$ git add gitleaks-test.txt
+ovidiu@LAPTOP-E76C1RER:~/demo-flux$
+ovidiu@LAPTOP-E76C1RER:~/demo-flux$
+ovidiu@LAPTOP-E76C1RER:~/demo-flux$
+ovidiu@LAPTOP-E76C1RER:~/demo-flux$
+ovidiu@LAPTOP-E76C1RER:~/demo-flux$ docker run --rm \
+ne \
+  -v "$PWD:/repo:ro" \
+  -w>   --network none \
+>   -v "$PWD:/repo:ro" \
+io/gitleaks/gitl>   -w /repo \
+>   ghcr.io/gitleaks/gitleaks:latest \
+git --staged --r>   git --staged --redact --verbose
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+Finding:     REDACTED
+Secret:      REDACTED
+RuleID:      private-key
+Entropy:     6.008715
+File:        gitleaks-test.txt
+Line:        1
+Fingerprint: gitleaks-test.txt:private-key:1
+
+2:59AM INF 0 commits scanned.
+2:59AM INF scanned ~1708 bytes (1.71 KB) in 109ms
+2:59AM WRN leaks found: 1
+
+```
