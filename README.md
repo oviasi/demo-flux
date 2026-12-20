@@ -285,3 +285,32 @@ Platform implementation roadmap
 [ ] Multi-cluster Flux
 
 ```
+
+### gitleaks
+
+``` bash
+ghcr.io/gitleaks/gitleaks:latest
+ovidiu@LAPTOP-E76C1RER:~/demo-flux$ docker run --rm ghcr.io/gitleaks/gitleaks:latest version
+v8.30.1
+ovidiu@LAPTOP-E76C1RER:~/demo-flux$ cd ~/demo-flux
+ovidiu@LAPTOP-E76C1RER:~/demo-flux$ docker run --rm \
+>   --network none \
+>   -v "$PWD:/repo:ro" \
+>   ghcr.io/gitleaks/gitleaks:latest \
+>   git /repo \
+>   --log-opts="--all" \
+>   --redact \
+>   --verbose
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+1:59AM INF 39 commits scanned.
+1:59AM INF scanned ~338004 bytes (338 KB) in 3.42s
+1:59AM INF no leaks found
+ovidiu@LAPTOP-E76C1RER:~/demo-flux$
+
+```
