@@ -288,6 +288,18 @@ Platform implementation roadmap
 
 ### gitleaks
 
+Gitleaks is an open-source secret-scanning tool that detects sensitive information in source code, configuration files and Git history, including:
+```bash
+- AWS and Azure credentials.
+- GitHub personal access tokens.
+- API keys and passwords.
+- TLS private keys.
+- Database connection credentials.
+- Kubernetes Secrets containing recognizable credentials.
+```
+Unlike .gitignore, which excludes specified files from Git tracking, Gitleaks examines file contents for potential secrets.
+
+
 ``` bash
 ghcr.io/gitleaks/gitleaks:latest
 ovidiu@LAPTOP-E76C1RER:~/demo-flux$ docker run --rm ghcr.io/gitleaks/gitleaks:latest version
