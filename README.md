@@ -375,3 +375,21 @@ Fingerprint: gitleaks-test.txt:private-key:1
 2:59AM WRN leaks found: 1
 
 ```
+
+```bash 
+
+### Gitleaks runs on my laptop and in GitHub Actions. I do not need to install Gitleaks inside Minikube.
+
+### My Kubernetes security layers
+
+Technology	Responsibility	                  Status
+.gitignore	Exclude sensitive files	          Existing
+Gitleaks	Detect exposed secrets	          To implement
+SOPS + Age	Encrypt Kubernetes Secrets	  Future
+GitHub Actions	Automated security validation	  To implement
+Flux CD	        GitOps reconciliation	          Existing
+Kyverno	        Kubernetes admission policies	  Existing
+Trivy Operator	Vulnerability scanning	          Existing
+cert-manager	Certificate lifecycle	          Existing
+
+```
