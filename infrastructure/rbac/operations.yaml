@@ -1,0 +1,28 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: operations-read-access
+  namespace: demo-dev
+subjects:
+  - kind: Group
+    name: operations
+    apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: ClusterRole
+  name: application-reader
+  apiGroup: rbac.authorization.k8s.io
+
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: operations-read-access
+  namespace: demo-prod
+subjects:
+  - kind: Group
+    name: operations
+    apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: ClusterRole
+  name: application-reader
+  apiGroup: rbac.authorization.k8s.io
