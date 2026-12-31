@@ -393,3 +393,27 @@ Trivy Operator	Vulnerability scanning	          Existing
 cert-manager	Certificate lifecycle	          Existing
 
 ```
+## cert-manager
+
+Work down the chain: controller → issuer → Certificate → CertificateRequest → Secret.
+```
+# 1. Installed and running?
+flux get helmreleases -A
+kubectl -n cert-manager get pods
+
+# 2. Are issuers and certificates Ready?
+kubectl get clusterissuer
+kubectl get certificate,certificaterequest -A
+
+# 3. Why not? Read Status and Events
+kubectl describe clusterissuer <name>
+kubectl -n demo-dev describe certificate podinfo-dev-tls
+kubectl -n demo-dev describe certificaterequest <name>
+
+# 4. Controller logs
+kubectl -n cert-manager logs deploy/cert-manager --tail=50
+
+openssl s_client -connect 127.0.0.1:9443 -servername podinfo-dev.demo.test </dev/null 2>/dev/null \
+  | openssl x509 -noout -subject -issuer -dates -ext subjectAltName
+
+```
