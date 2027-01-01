@@ -1,0 +1,26 @@
+# base/deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: echo-node
+spec:
+  selector:
+    matchLabels: {app: echo-node}
+  template:
+    metadata:
+      labels: {app: echo-node}
+    spec:
+      securityContext: {runAsNonRoot: true, runAsUser: 1000}
+      containers:
+        - name: echo-node
+          image: ealen/echo-server:0.9.2
+          env: [{name: PORT, value: "3000"}]
+          ports: [{name: http, containerPort: 3000}]
+          readinessProbe:
+            httpGet: {path: /, port: http}
+          resources:
+            requests: {cpu: 50m, memory: 64Mi}
+            limits: {cpu: 200m, memory: 128Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
