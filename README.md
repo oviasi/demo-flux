@@ -392,6 +392,18 @@ Kyverno	        Kubernetes admission policies	  Existing
 Trivy Operator	Vulnerability scanning	          Existing
 cert-manager	Certificate lifecycle	          Existing
 
+## ingress
+
+``` bash 
+ovidiu@LAPTOP-E76C1RER:~/demo-flux$ kubectl get ing -A
+NAMESPACE   NAME           CLASS   HOSTS                    ADDRESS        PORTS     AGE
+demo-dev    echo-node      nginx   echo-dev.demo.test       192.168.49.2   80, 443   18h
+demo-dev    php-app        nginx   php-dev.demo.test        192.168.49.2   80, 443   4h12m
+demo-dev    podinfo-dev    nginx   podinfo-dev.demo.test    192.168.49.2   80, 443   16d
+demo-prod   podinfo-prod   nginx   podinfo-prod.demo.test   192.168.49.2   80, 443   16d
+```
+
+
 ```
 ## cert-manager
 
