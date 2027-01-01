@@ -1,0 +1,23 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: php-app
+  annotations:
+    cert-manager.io/cluster-issuer: demo-ca-issuer
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - php-dev.demo.test
+      secretName: php-app-dev-tls
+  rules:
+    - host: php-dev.demo.test
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: php-app
+                port:
+                  number: 80

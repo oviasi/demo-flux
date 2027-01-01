@@ -1,0 +1,4 @@
+namespace: demo-dev
+resources:
+  - ../../base
+  - ingress.yaml
